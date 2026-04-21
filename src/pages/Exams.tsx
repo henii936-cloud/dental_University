@@ -81,7 +81,7 @@ const Exams = () => {
 
   const [departments, setDepartments] = useState<Department[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
-  const [searchParams, setSearchParams] = useSearchParams();
+  
   
   // Extract state from URL with fallbacks for students
   const eduType = searchParams.get('eduType') || (profile?.role !== 'admin' ? profile?.education_type : null);
