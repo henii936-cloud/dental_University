@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 215 35% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 15%;
+
+    --primary: 215 60% 25%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 175 60% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 215 20% 45%;
+
+    --accent: 175 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 215 60% 25%;
+
+    --radius: 0.75rem;
+
+    /* Premium Typography System */
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'DM Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+    /* Letter spacing */
+    --tracking-tighter: -0.04em;
+    --tracking-tight:   -0.02em;
+    --tracking-normal:  0em;
+    --tracking-wide:    0.03em;
+    --tracking-wider:   0.07em;
+    --tracking-widest:  0.14em;
+
+    /* Line heights */
+    --leading-tight:    1.2;
+    --leading-snug:     1.4;
+    --leading-normal:   1.6;
+    --leading-relaxed:  1.75;
+    --leading-loose:    2;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(215 60% 25%) 0%, hsl(215 70% 35%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(175 60% 40%) 0%, hsl(175 70% 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(215 60% 20%) 0%, hsl(215 50% 30%) 50%, hsl(175 50% 35%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(40 33% 98%) 100%);
+    
+    --shadow-sm: 0 1px 2px 0 hsl(215 35% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 35% 15% / 0.1), 0 2px 4px -2px hsl(215 35% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 35% 15% / 0.1), 0 4px 6px -4px hsl(215 35% 15% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(215 35% 15% / 0.1), 0 8px 10px -6px hsl(215 35% 15% / 0.1);
+    --shadow-glow: 0 0 40px hsl(175 60% 40% / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 35% 10%;
+    --foreground: 40 33% 98%;
+
+    --card: 215 30% 14%;
+    --card-foreground: 40 33% 98%;
+
+    --popover: 215 30% 14%;
+    --popover-foreground: 40 33% 98%;
+
+    --primary: 175 60% 50%;
+    --primary-foreground: 215 35% 10%;
+
+    --secondary: 215 40% 25%;
+    --secondary-foreground: 40 33% 98%;
+
+    --muted: 215 30% 18%;
+    --muted-foreground: 215 20% 60%;
+
+    --accent: 175 70% 45%;
+    --accent-foreground: 215 35% 10%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 80% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 30% 22%;
+    --input: 215 30% 22%;
+    --ring: 175 60% 50%;
+
+    --sidebar-background: 215 35% 10%;
+    --sidebar-foreground: 40 33% 98%;
+    --sidebar-primary: 175 60% 50%;
+    --sidebar-primary-foreground: 215 35% 10%;
+    --sidebar-accent: 215 30% 18%;
+    --sidebar-accent-foreground: 40 33% 98%;
+    --sidebar-border: 215 30% 22%;
+    --sidebar-ring: 175 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ss01' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    font-weight: 700;
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-body);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-snug);
+    font-weight: 600;
+  }
+
+  /* Premium label / overline utility */
+  .font-overline {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+  }
+
+  /* Mono numbers & code */
+  code, kbd, samp, pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-feature-settings: 'tnum' 1, 'kern' 0;
+  }
+
+  /* Score / stat numbers feel crisp */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+}

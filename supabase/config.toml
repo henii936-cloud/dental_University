@@ -1,0 +1,4 @@
+project_id = "qfvqdfqwfftqsgxhivbh"
+
+[functions.parse-pdf-questions]
+verify_jwt = true
